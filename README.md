@@ -1,5 +1,12 @@
 # HireLoop — AI job recommendation & application assistant
 
+**Developed by Anand Choubey and Aviral**
+Original HireLoop: [Anand Choubey](https://github.com/isitanand/hireloop).
+
+PulseTrack analytics uses an optional visitor preference on the production HireLoop site. It records page views and successful login counts with random browser identifiers. The dedicated relay forwards only allowlisted event fields; it does not forward credentials. The local development proxy is unchanged.
+
+
+
 A full-stack web app that reads public job boards every day, throws away
 the ~99% of postings that don't fit a candidate, scores what's left
 against their resume with an LLM, drafts an application kit for the best

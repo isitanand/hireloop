@@ -147,6 +147,7 @@ export default function Landing() {
         <div className="max-w-6xl mx-auto px-5 text-xs text-muted text-center">
           HireLoop never auto-submits an application. It finds, filters, ranks and drafts — you decide.
         </div>
+        <p className="mt-2 text-xs text-muted text-center">Developed by Anand Choubey and Aviral</p>
       </footer>
     </div>
   );

@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import * as api from "./api";
 import type { User } from "./types";
+import { analytics } from "../sdk/analytics";
 
 interface AuthContextValue {
   user: User | undefined;
@@ -30,6 +31,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     api.setToken(token);
     setHasToken(true);
     await queryClient.invalidateQueries({ queryKey: ["me"] });
+    // Count only successful logins; analytics never blocks authentication.
+    if (analytics.isEnabled()) {
+      void api.fetchMe().then(me => analytics.trackLogin(me.id)).catch(() => {});
+    }
   }
 
   async function register(email: string, password: string, name: string) {
